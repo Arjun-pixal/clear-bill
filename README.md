@@ -120,7 +120,7 @@ ClearBill/
 ### 1. Python ML & OCR Service (`ml_service/`)
 
 ```powershell
-cd D:\ClearBill\ml_service
+cd ml_service
 py -3.13 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 
@@ -136,7 +136,7 @@ py -3.13 -m venv .venv
 ### 2. Express Backend (`server/`)
 
 ```powershell
-cd D:\ClearBill\server
+cd server
 copy .env.example .env
 # Edit server/.env:
 #   DEMO_MODE=false
@@ -152,7 +152,7 @@ npm run dev
 ### 3. Angular Frontend (`client/`)
 
 ```powershell
-cd D:\ClearBill\client
+cd client
 npm install
 npm start
 ```
@@ -178,9 +178,9 @@ Open **`http://localhost:4200`** in your browser.
 ## Verification Commands
 
 ```powershell
-cd D:\ClearBill\server; npm test
-cd D:\ClearBill\ml_service; .\.venv\Scripts\python.exe -m pytest -v
-cd D:\ClearBill\client; npm run build
+cd server; npm test
+cd ml_service; .\.venv\Scripts\python.exe -m pytest -v
+cd client; npm run build
 ```
 
 ## Docker Compose
