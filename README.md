@@ -38,7 +38,7 @@
 ```mermaid
 flowchart LR
   Client["Angular 18 Client (W3.CSS)"] -->|POST /api/bills/analyze| API["Express API Server (:5000)"]
-  API -->|Multer Temp Upload (max 50MB, finally cleanup)| Extract["Extractor Adapter (ocr.service.js)"]
+  API -->|"Multer Temp Upload (max 50MB, finally cleanup)"| Extract["Extractor Adapter (ocr.service.js)"]
   Extract -->|If LLM_API_KEY set| Gemini["Gemini Vision (gemini-3.5-flash)"]
   Extract -->|Offline / Fallback| ML["FastAPI OCR + ML (:8001)\nRapidOCR + OpenCV + scikit-learn"]
   Gemini -->|Structured Fields| Audit["Deterministic Audit Service\n(audit.service.js)"]
