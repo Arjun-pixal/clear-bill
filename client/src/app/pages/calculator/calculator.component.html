@@ -1,0 +1,128 @@
+<section class="w3-card-4 w3-white w3-padding-large w3-round-large">
+  <div class="w3-row w3-margin-bottom">
+    <div class="w3-col m8 s12">
+      <h2 class="w3-xlarge w3-margin-0">Quick Jewellery Bill Calculator</h2>
+      <p class="w3-text-grey w3-small">
+        Enter the numbers from your bill to verify Net Weight, Metal Value, VA%, 3% GST, and total.
+      </p>
+    </div>
+    <div class="w3-col m4 s12 w3-right-align">
+      <button
+        type="button"
+        class="w3-button w3-small w3-round"
+        [ngClass]="form.billMode === 'gold' ? 'w3-amber' : 'w3-light-grey'"
+        (click)="onModeChange('gold')"
+      >
+        Gold
+      </button>
+      <button
+        type="button"
+        class="w3-button w3-small w3-round w3-margin-left"
+        [ngClass]="form.billMode === 'silver' ? 'w3-blue-grey' : 'w3-light-grey'"
+        (click)="onModeChange('silver')"
+      >
+        Silver
+      </button>
+    </div>
+  </div>
+
+  <div class="w3-row-padding">
+    <div class="w3-col m7 s12">
+      <div class="w3-row-padding">
+        <div class="w3-col s6 w3-margin-bottom">
+          <label class="w3-tiny w3-text-grey">Purity</label>
+          <input class="w3-input w3-border w3-round" [(ngModel)]="form.purity" />
+        </div>
+        <div class="w3-col s6 w3-margin-bottom">
+          <label class="w3-tiny w3-text-grey">BIS HUID (optional)</label>
+          <input class="w3-input w3-border w3-round" placeholder="e.g. AB12CD" [(ngModel)]="form.huidCode" />
+        </div>
+        <div class="w3-col s6 w3-margin-bottom">
+          <label class="w3-tiny w3-text-grey">Gross Weight (g)</label>
+          <input type="number" step="0.001" class="w3-input w3-border w3-round" [(ngModel)]="form.grossGrams" />
+        </div>
+        <div class="w3-col s6 w3-margin-bottom">
+          <label class="w3-tiny w3-text-grey">Stone Weight (g)</label>
+          <input type="number" step="0.001" class="w3-input w3-border w3-round" [(ngModel)]="form.stoneGrams" />
+        </div>
+        <div class="w3-col s6 w3-margin-bottom">
+          <label class="w3-tiny w3-text-grey">Rate per Gram (₹)</label>
+          <input type="number" step="0.01" class="w3-input w3-border w3-round" [(ngModel)]="form.ratePerGram" />
+        </div>
+        <div class="w3-col s6 w3-margin-bottom">
+          <label class="w3-tiny w3-text-grey">Wastage / VA (%)</label>
+          <input type="number" step="0.1" class="w3-input w3-border w3-round" [(ngModel)]="form.wastagePct" />
+        </div>
+        <div class="w3-col s6 w3-margin-bottom">
+          <label class="w3-tiny w3-text-grey">Making Charge (₹)</label>
+          <input type="number" step="0.01" class="w3-input w3-border w3-round" [(ngModel)]="form.makingCharge" />
+        </div>
+        <div class="w3-col s6 w3-margin-bottom">
+          <label class="w3-tiny w3-text-grey">Old Gold/Silver Exchange (₹)</label>
+          <input type="number" step="0.01" class="w3-input w3-border w3-round" [(ngModel)]="form.oldExchangeDeduction" />
+        </div>
+        <div class="w3-col s12 w3-margin-bottom">
+          <label class="w3-tiny w3-text-grey"><strong>Printed Bill Total (₹)</strong></label>
+          <input type="number" step="0.01" class="w3-input w3-border w3-round" [(ngModel)]="form.printedTotal" />
+        </div>
+      </div>
+    </div>
+
+    <div class="w3-col m5 s12">
+      <div class="w3-panel w3-light-grey w3-round-large w3-padding">
+        <h3 class="w3-medium w3-margin-top-0">Instant Math Check</h3>
+        <table class="w3-table w3-small">
+          <tr>
+            <td>Net Weight</td>
+            <td class="w3-right-align"><strong>{{ preview.weights.netGrams | number : '1.3-3' }} g</strong></td>
+          </tr>
+          <tr>
+            <td>Metal Value</td>
+            <td class="w3-right-align">₹ {{ preview.charges.metalValue | number : '1.2-2' }}</td>
+          </tr>
+          <tr>
+            <td>Wastage ({{ preview.rates.wastagePct }}%)</td>
+            <td class="w3-right-align">₹ {{ preview.charges.wastageAmount | number : '1.2-2' }}</td>
+          </tr>
+          <tr>
+            <td>Making Charge</td>
+            <td class="w3-right-align">₹ {{ preview.charges.makingCharge | number : '1.2-2' }}</td>
+          </tr>
+          <tr>
+            <td>GST (3%)</td>
+            <td class="w3-right-align">₹ {{ (preview.charges.cgst + preview.charges.sgst) | number : '1.2-2' }}</td>
+          </tr>
+          <tr class="w3-border-top">
+            <td><strong>Computed Total</strong></td>
+            <td class="w3-right-align"><strong>₹ {{ preview.charges.computedTotal | number : '1.2-2' }}</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Printed Total</strong></td>
+            <td class="w3-right-align"><strong>₹ {{ preview.charges.printedTotal | number : '1.2-2' }}</strong></td>
+          </tr>
+        </table>
+
+        <div class="w3-margin-top w3-center">
+          <span
+            class="w3-tag w3-round w3-padding-small"
+            [ngClass]="preview.auditStatus === 'verified' ? 'w3-green' : 'w3-red'"
+          >
+            {{
+              preview.auditStatus === 'verified'
+                ? 'Math Verified'
+                : 'Difference: ₹ ' + (preview.charges.difference | number : '1.2-2')
+            }}
+          </span>
+        </div>
+
+        <button
+          type="button"
+          class="w3-button w3-teal w3-block w3-round w3-margin-top"
+          (click)="openFullReport()"
+        >
+          Open Full Report
+        </button>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,38 @@
+.cb-num {
+  font-variant-numeric: tabular-nums;
+}
+
+.cb-inline-input {
+  width: 110px;
+  text-align: right;
+  padding: 2px 6px;
+  border: 1px solid #90a4ae;
+  border-radius: 4px;
+}
+
+.cb-inline-input-sm {
+  width: 60px;
+  text-align: right;
+  padding: 1px 4px;
+  border: 1px solid #90a4ae;
+  border-radius: 4px;
+}
+
+.cb-tech-scroll {
+  max-height: 320px;
+  overflow: auto;
+  margin: 0;
+}
+
+.cb-report-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+@media (min-width: 992px) {
+  .cb-report-grid {
+    grid-template-columns: minmax(0, 1.65fr) minmax(320px, 1fr);
+  }
+}

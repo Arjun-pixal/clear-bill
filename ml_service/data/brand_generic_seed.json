@@ -1,0 +1,42 @@
+[
+  {
+    "brandName": "Augmentin 625mg",
+    "genericEquivalent": "Amoxicillin / Clavulanate 625mg",
+    "estimatedGenericPrice": 14.0
+  },
+  {
+    "brandName": "Lipitor 20mg",
+    "genericEquivalent": "Atorvastatin 20mg",
+    "estimatedGenericPrice": 12.0
+  },
+  {
+    "brandName": "Dolo 650mg",
+    "genericEquivalent": "Paracetamol 650mg",
+    "estimatedGenericPrice": 10.0
+  },
+  {
+    "brandName": "Crocin Advance 500mg",
+    "genericEquivalent": "Paracetamol 500mg",
+    "estimatedGenericPrice": 6.0
+  },
+  {
+    "brandName": "Pan-D Capsule",
+    "genericEquivalent": "Pantoprazole 40mg + Domperidone 30mg",
+    "estimatedGenericPrice": 35.0
+  },
+  {
+    "brandName": "Ecosprin 75mg",
+    "genericEquivalent": "Aspirin 75mg",
+    "estimatedGenericPrice": 5.0
+  },
+  {
+    "brandName": "Shelcal 500mg",
+    "genericEquivalent": "Calcium Carbonate 500mg + Vitamin D3",
+    "estimatedGenericPrice": 32.0
+  },
+  {
+    "brandName": "Azithral 500mg",
+    "genericEquivalent": "Azithromycin 500mg",
+    "estimatedGenericPrice": 42.0
+  }
+]
