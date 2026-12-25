@@ -1,0 +1,48 @@
+services:
+  mongo:
+    image: mongo:7
+    container_name: clearbill-mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  server:
+    build:
+      context: ./server
+    container_name: clearbill-server
+    restart: unless-stopped
+    ports:
+      - "5000:5000"
+    environment:
+      PORT: 5000
+      NODE_ENV: production
+      MONGO_URI: mongodb://mongo:27017/clearbill
+      CORS_ORIGIN: http://localhost:4200
+      UPLOAD_TEMP_DIR: /tmp/clearbill-uploads
+      MAX_UPLOAD_MB: 10
+      DEMO_MODE: ${DEMO_MODE:-true}
+      OCR_API_KEY: ${OCR_API_KEY:-}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+    depends_on:
+      mongo:
+        condition: service_healthy
+
+  client:
+    build:
+      context: ./client
+    container_name: clearbill-client
+    restart: unless-stopped
+    ports:
+      - "4200:80"
+    depends_on:
+      - server
+
+volumes:
+  mongo_data:

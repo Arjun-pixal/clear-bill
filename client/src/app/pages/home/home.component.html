@@ -1,0 +1,90 @@
+<section class="w3-margin-bottom">
+  <div class="w3-panel w3-pale-blue w3-leftbar w3-border-blue w3-padding">
+    <span class="w3-tag w3-blue w3-round w3-small w3-margin-right">PRIVACY FIRST</span>
+    <span>
+      Uploaded bill photos are processed in temporary storage and deleted immediately in a
+      <code>finally</code> block.
+    </span>
+  </div>
+
+  <div class="w3-panel w3-pale-yellow w3-leftbar w3-border-amber w3-padding">
+    <strong>Informational Aid Only:</strong> {{ disclaimer }}
+  </div>
+</section>
+
+<section class="w3-card-4 w3-white w3-padding-large w3-round-large">
+  <div class="w3-row-padding">
+    <div class="w3-col m8 s12">
+      <span
+        class="w3-tag w3-round w3-small w3-margin-bottom"
+        [ngClass]="mode === 'silver' ? 'w3-blue-grey' : 'w3-amber'"
+      >
+        {{ mode === 'silver' ? '999 FINE / 925 STERLING SILVER' : '24K / 22K / 18K GOLD + BIS HUID' }}
+      </span>
+      <h2 class="w3-xlarge w3-margin-top-0">
+        {{ mode === 'silver' ? 'Silver Bill Analyzer' : 'Gold Bill Analyzer' }}
+      </h2>
+      <p class="w3-text-grey">
+        {{
+          mode === 'silver'
+            ? 'Verify 999 Fine or 925 Sterling silver weight, rate per gram, making charges, and 3% GST.'
+            : 'Verify 24K/22K/18K gold net weight, stone deduction, wastage (VA%), making charges, BIS HUID, and 3% GST.'
+        }}
+      </p>
+    </div>
+    <div class="w3-col m4 s12 w3-right-align">
+      <a routerLink="/calculator" class="w3-button w3-light-grey w3-border w3-round w3-small">
+        Manual Calculator →
+      </a>
+    </div>
+  </div>
+
+  <div
+    class="dropzone w3-border w3-round-large w3-padding-32 w3-center w3-margin-top"
+    [class.dropzone-active]="isDragging"
+    (dragover)="onDragOver($event)"
+    (dragleave)="onDragLeave($event)"
+    (drop)="onDrop($event)"
+  >
+    <p class="w3-large w3-margin-bottom">
+      {{ selectedFile ? selectedFile.name : 'Drag & drop your jewellery bill photo or PDF here' }}
+    </p>
+    <p class="w3-small w3-text-grey">Accepted formats: PDF, JPG, PNG, WEBP (any resolution · max 50 MB)</p>
+    <label class="w3-button w3-light-grey w3-border w3-round w3-margin-top">
+      Choose File
+      <input type="file" accept=".pdf,image/*" hidden (change)="onFileSelected($event)" />
+    </label>
+  </div>
+
+  <div class="w3-row-padding w3-margin-top">
+    <div class="w3-col m6 s12 w3-margin-bottom">
+      <button
+        type="button"
+        class="w3-button w3-teal w3-block w3-round w3-padding-12"
+        [disabled]="loading"
+        (click)="auditUploadedBill()"
+      >
+        {{ loading ? 'Analyzing...' : selectedFile ? 'Analyze Uploaded Bill' : 'Upload & Analyze' }}
+      </button>
+    </div>
+    <div class="w3-col m6 s12">
+      <button
+        type="button"
+        class="w3-button w3-indigo w3-block w3-round w3-padding-12"
+        [disabled]="loading"
+        (click)="trySampleBill()"
+      >
+        {{ mode === 'silver' ? 'Try Sample Silver Bill' : 'Try Sample Gold Bill' }}
+      </button>
+    </div>
+  </div>
+
+  <div *ngIf="loading" class="w3-margin-top">
+    <div class="cb-shimmer w3-margin-bottom"></div>
+    <div class="cb-shimmer" style="width: 75%"></div>
+  </div>
+
+  <p *ngIf="errorMessage" class="w3-panel w3-pale-red w3-border w3-border-red w3-padding">
+    {{ errorMessage }}
+  </p>
+</section>

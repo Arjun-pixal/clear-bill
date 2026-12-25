@@ -1,0 +1,56 @@
+<div class="w3-row-padding">
+  <div class="w3-col m4 s12 w3-margin-bottom">
+    <div class="w3-card-4 w3-white w3-padding-large w3-round-large">
+      <span class="w3-tag w3-amber w3-round w3-small">22K (916) GOLD</span>
+      <h2 class="w3-large">Sample Gold Necklace Bill</h2>
+      <p class="w3-small w3-text-grey">
+        24.500g gross, 2.500g stone deduction, 22.000g net &#64; ₹6,850/g, 12% VA, BIS HUID
+        AB12CD, and 3% GST.
+      </p>
+      <button
+        type="button"
+        class="w3-button w3-teal w3-block w3-round"
+        [disabled]="loading"
+        (click)="loadSample('gold')"
+      >
+        Open Gold Sample
+      </button>
+    </div>
+  </div>
+
+  <div class="w3-col m4 s12 w3-margin-bottom">
+    <div class="w3-card-4 w3-white w3-padding-large w3-round-large">
+      <span class="w3-tag w3-blue-grey w3-round w3-small">925 STERLING SILVER</span>
+      <h2 class="w3-large">Sample Silver Anklet Bill</h2>
+      <p class="w3-small w3-text-grey">
+        35.000g silver anklet (payal) &#64; ₹92/g, flat ₹1,100 making charge, and 3% GST.
+      </p>
+      <button
+        type="button"
+        class="w3-button w3-indigo w3-block w3-round"
+        [disabled]="loading"
+        (click)="loadSample('silver')"
+      >
+        Open Silver Sample
+      </button>
+    </div>
+  </div>
+
+  <div class="w3-col m4 s12 w3-margin-bottom">
+    <div class="w3-card-4 w3-white w3-padding-large w3-round-large">
+      <span class="w3-tag w3-deep-purple w3-round w3-small">COMBINED: GOLD + SILVER</span>
+      <h2 class="w3-large">Sample Combined Bill</h2>
+      <p class="w3-small w3-text-grey">
+        22K Gold Chain (15g net) + 925 Silver Anklet (35g) + ₹25,000 Old Gold Exchange + 3% GST.
+      </p>
+      <button
+        type="button"
+        class="w3-button w3-deep-purple w3-block w3-round"
+        [disabled]="loading"
+        (click)="loadSample('combined')"
+      >
+        Open Combined Sample
+      </button>
+    </div>
+  </div>
+</div>
